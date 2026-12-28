@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN" data-pb-pc="1">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>智造产品书 · PC 版</title>
+    <meta
+      name="description"
+      content="智造产品书 PC 版：三维模型、技术参数、产品资料与项目案例，一本可检索、可看三维、可直接交给客户的产品书。"
+    />
+    <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+
+  </head>
+  <body>
+    <div id="pcSplash" aria-hidden="true">
+      <img class="pc-splash-logo" src="./logo.svg" alt="" />
+      <div class="pc-splash-title">智造产品书</div>
+      <div class="pc-splash-sub">工业产品数字化交付平台 · PC 版</div>
+      <div class="pc-splash-bar"><i></i></div>
+      <div class="pc-splash-hint">正在加载产品书，首次加载需要读取产品与三维数据…</div>
+    </div>
+    <div id="root"></div>
+    <script>
+      window.__PB_PC_MODE__ = 'pc';
+    </script>
+    <script type="module" src="./src/main.tsx"></script>
+
+
+</body>
+</html>

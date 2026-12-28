@@ -1,0 +1,11 @@
+<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="1" y2=".8"><stop stop-color="#0a2143"/><stop offset="1" stop-color="#144a89"/></linearGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#aacaf6" opacity=".3"/></pattern>
+<g id="layer"><path d="M0 0l158 78L0 156l-158-78Z" fill="#216cc4" stroke="#8ddafe" stroke-width="2"/><path d="M-158 78v19L0 175v-19Z" fill="#1a55a1"/><path d="M158 78v19L0 175v-19Z" fill="#43a1ee"/></g>
+</defs>
+<rect width="800" height="500" fill="url(#sky)"/><rect width="800" height="500" fill="url(#dots)"/>
+<g font-family="sans-serif" fill="white"><text x="54" y="111" font-size="17" letter-spacing="5" fill="#84cfff">PRODUCTBOOK</text><text x="50" y="184" font-size="48" font-weight="bold">智造产品书</text>
+<text x="54" y="239" font-size="20" fill="#c3ddfd">产品选型 · 三维展示 · 项目案例</text></g>
+<g transform="translate(580,118)"><use href="#layer" y="140"/><use href="#layer" y="70"/><use href="#layer"/><path d="M-80 78L0 38l80 40-80 40Z" fill="none" stroke="white" stroke-width="3"/></g>
+</svg>

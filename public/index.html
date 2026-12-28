@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>智造产品书 · 网页管理端</title>
+<link rel="icon" href="./brand/tile-256.png" type="image/png" /><link rel="stylesheet" href="./style.css?v=20261023n" /><link rel="stylesheet" href="./workbench.css?v=20261027a" />
+<style id="shell-fallback">
+  /* 外壳兜底样式（pages.css 加载前生效；pages.css 为桌面同源样式的唯一基准，会覆盖本段） */
+  .pb-admin-layout { display: flex; height: 100vh; overflow: hidden; font-family: var(--pb-font, "Microsoft YaHei", "PingFang SC", "Segoe UI", system-ui, sans-serif); color: var(--pb-text, #1a2233); background: var(--pb-workspace, #f4f6fa); }
+  .pb-admin-layout * { box-sizing: border-box; }
+  .pb-side-nav { width: 216px; flex: none; background: var(--pb-navy-900, #0a1d3d); color: #fff; display: flex; flex-direction: column; padding: 14px 12px; }
+  .pb-brand { display: flex; align-items: center; gap: 10px; padding: 8px 10px 18px; }
+  .pb-brand img { width: 30px; height: 30px; }
+  .pb-brand-name { font-size: 17px; font-weight: 700; letter-spacing: 1px; }
+  .pb-side-menu { flex: 1; margin-top: 8px; min-height: 0; overflow-y: auto; }
+  .pb-nav-item { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; margin: 2px 0; border: none; border-radius: 8px; background: transparent; color: #a9b6cc; font-size: 14px; cursor: pointer; text-align: left; font-family: inherit; }
+  .pb-nav-item:hover { background: rgba(255,255,255,.06); color: #fff; }
+  .pb-nav-item.active { background: var(--pb-blue, #1d70ff); color: #fff; }
+  .pb-nav-item svg { width: 18px; height: 18px; flex: none; }
+  .pb-side-user { border-top: 1px solid rgba(255,255,255,.12); padding-top: 10px; }
+  .pb-side-user-head { display: flex; align-items: center; gap: 6px; padding: 0 2px 8px; font-size: 12px; color: #dbe6f5; }
+  .pb-side-user-avatar { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; flex: none; }
+  .pb-side-user-name { font-weight: 700; color: #fff; }
+  .pb-side-user-tag { color: #8fa7c4; }
+  .pb-side-user-badge { border: 1px solid rgba(255,255,255,.25); border-radius: 999px; padding: 0 6px; font-size: 10px; color: #9fc0e8; }
+  .pb-side-user-actions { display: flex; gap: 4px; }
+  .pb-side-user-btn { display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #c7d6e8; border-radius: 6px; padding: 4px 7px; font-size: 11px; cursor: pointer; font-family: inherit; }
+  .pb-side-user-btn:hover { background: rgba(255,255,255,.08); color: #fff; }
+  .pb-side-user-btn-icon { padding: 4px 6px; }
+  .pb-side-version { font-size: 11px; color: #7f97b4; padding: 10px 12px 2px; }
+  .pb-content { flex: 1; display: flex; flex-direction: column; min-width: 0; background: var(--pb-workspace, #f4f6fa); }
+  .pb-topbar { height: 60px; flex: none; background: #fff; border-bottom: 1px solid var(--pb-border, #e3e8f0); display: flex; align-items: center; gap: 14px; padding: 0 22px; }
+  .pb-search { flex: 1; max-width: 460px; display: flex; align-items: center; gap: 8px; background: var(--pb-workspace, #f4f6fa); border: 1px solid var(--pb-border, #e3e8f0); border-radius: 999px; padding: 8px 16px; color: var(--pb-text-3, #8a97ac); }
+  .pb-search input { border: none; background: transparent; outline: none; flex: 1; font-size: 14px; font-family: inherit; }
+  .pb-user { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .pb-avatar { width: 36px; height: 36px; border-radius: 50%; background: #13294f; color: #fff; display: grid; place-items: center; font-size: 14px; }
+  .pb-user .name { font-size: 14px; font-weight: 600; }
+  .pb-user .company { font-size: 12px; color: #8a97ac; }
+  .pb-scroll { flex: 1; overflow: auto; }
+  .pb-page-head { display: flex; align-items: flex-start; justify-content: space-between; margin: 22px 24px 14px; }
+  .pb-page-title { font-size: 22px; font-weight: 700; }
+  .pb-page-sub { font-size: 13px; color: #5a6b85; margin-top: 4px; }
+</style>
+<link rel="stylesheet" href="./pages.css?v=20261220kb2" />
+<link rel="stylesheet" href="./kb.css?v=20261220kb2" />
+<link rel="stylesheet" href="./inspector.css?v=20261218cardlight" />
+
+</head>
+<body>
+<div id="login" class="login-wrap">
+  <div class="brand">
+    <span class="brand-logo-box"><img class="brand-logo" src="./brand/mark-128.png" alt="智造产品书" /></span>
+    <div><div class="brand-name">智造产品书</div><div class="brand-sub">网页版管理端</div></div>
+  </div>
+  <div class="login-card">
+    <h1>正在连接本地服务</h1>
+    <p class="muted">请检查本地服务是否已启动，然后刷新页面。</p>
+    <a class="btn primary login-btn" href="/">重新连接</a>
+    <div id="loginErr" class="error"></div>
+  </div>
+</div>
+
+
+<div id="app" class="pb-admin-layout hidden">
+  <aside class="pb-side-nav">
+    <div class="pb-brand">
+      <img src="./brand/mark-128.png" alt="智造产品书" />
+      <div class="pb-brand-name">智造产品书</div>
+    </div>
+    <div class="pb-side-menu" id="sideMenu">
+      <div id="spaceNav" class="pb-space-nav">
+        <button type="button" class="pb-nav-item active" data-page="workspace">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 11h18"/></svg><span>个人工作区</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="orgspace">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/><path d="M16 9h2a2 2 0 0 1 2 2v10M8 7h4M8 11h4M8 15h4M3 21h18"/></svg><span>组织空间</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="shared">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>公共共享区</span>
+        </button>
+      </div>
+      <div id="spaceSubMenu" class="pb-space-sub" style="display:none">
+        <div class="pb-space-sub-title">空间功能</div>
+        <button type="button" class="pb-nav-item" data-page="products">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg><span>产品管理</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="kb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z"/><path d="M8 3v18"/></svg><span>知识库</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg><span>非标项目</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="company">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M9 16h1M14 16h1M2 21h20"/></svg><span>公司资料</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="permissions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg><span>权限中心</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="export">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>导出与预览</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="cloud">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H7a4.5 4.5 0 0 1-.7-8.9A6 6 0 0 1 17.8 11a4 4 0 0 1-.3 8z"/></svg><span>本地产品书</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5h.1a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg><span>系统设置</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="orgfiles" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 13h8"/></svg><span>组织文件</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="orgshare" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 13h6M12 10v6"/></svg><span>组织共享</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="myfiles">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 13h8"/></svg><span>我的文件</span>
+        </button>
+        <button type="button" class="pb-nav-item" data-page="changelog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 2.6-6.3L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg><span>更新日志</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="pb-side-user">
+      <div class="pb-side-user-head">
+        <span class="pb-side-user-avatar">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+        </span>
+        <span class="pb-side-user-name" id="sideUserName">—</span>
+        <span class="pb-side-user-sep">·</span>
+        <span class="pb-side-user-tag">本机</span>
+        <span class="pb-side-user-badge" id="sideUserRole">管理员</span>
+      </div>
+      <div class="pb-side-user-actions">
+        <button type="button" class="pb-side-user-btn" data-shell-action="settings" title="打开系统设置">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5h.1a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1h.1a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>设置
+        </button>
+        <button type="button" class="pb-side-user-btn" data-shell-action="switch" title="打开本地阅读器">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="m10 17 5-5-5-5M15 12H3"/></svg>阅读器
+        </button>
+        <button type="button" class="pb-side-user-btn pb-side-user-btn-icon" data-shell-action="fullscreen" title="全屏">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="pb-side-version">v1.0.0 · 本地版</div>
+  </aside>
+  <div class="pb-content">
+    <header class="pb-topbar">
+      <div class="pb-search">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" style="flex:none"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="globalSearch" placeholder="搜索产品、型号、关键词..." />
+      </div>
+      <span style="color:var(--pb-text-2,#5a6b85);margin-left:8px" title="通知">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      </span>
+      <div class="pb-user">
+        <div class="pb-avatar" id="topAvatar">A</div>
+        <div>
+          <div class="name" id="topUserName">—</div>
+          <div class="company" id="topCompany">产品资料本地维护</div>
+        </div>
+      </div>
+    </header>
+    <div class="pb-perm-readonly-bar" id="permReadonlyBar" role="status" hidden>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v5M12 16h.01"/></svg>
+      <span id="permReadonlyText"></span>
+      <button type="button" class="pb-btn pb-btn-secondary pb-btn-sm" id="permApplyEdit" hidden>申请编辑权限</button>
+    </div>
+    <style>
+      .pb-perm-readonly-bar{display:flex;align-items:center;gap:8px;min-height:34px;padding:4px 18px;background:#fff9ee;border-bottom:1px solid #f3e4c6;color:#8a5a12;font-size:11px}
+      .pb-perm-readonly-bar svg{flex:none}
+      .pb-perm-readonly-bar[hidden],.pb-perm-readonly-bar [hidden],#spaceSubMenu [hidden]{display:none!important}
+      body.pb-perm-readonly #pageBody:not([data-page="products"]):not([data-page="myfiles"]):not([data-page="shared"]) [data-act="edit"]{display:none!important}
+    </style>
+    <div class="pb-scroll" id="pageScroll"><div id="pageBody"></div></div>
+  </div>
+</div>
+
+<!-- ===================== 编辑产品工作台（与桌面端「产品编辑工作台」一致） ===================== -->
+<div id="workbench" class="pb-edit-root hidden">
+
+
+  <div class="pb-edit-client pb-client">
+    <div class="pb-client__top">
+      <div class="pb-topbar-inner">
+        <div class="pb-brand-row">
+          <img src="./brand/logo.png" alt="智造产品书" onerror="this.src='./logo.svg'" />
+          <div>
+            <div class="name">智造产品书</div>
+            <div class="slogan">让工业产品更好地被看见</div>
+          </div>
+        </div>
+        <nav class="pb-top-menu">
+          <button type="button" class="active" data-wb-nav="products">全部产品</button>
+          <button type="button" data-wb-nav="projects">非标项目</button>
+          <button type="button" data-wb-nav="contact">联系我们</button>
+        </nav>
+        <div class="pb-wb-topinfo">
+          <button type="button" id="wbBack" class="pb-btn pb-btn-ghost pb-btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>返回产品库
+          </button>
+          <span class="pb-edit-crumb">产品书 / <b>编辑产品</b></span>
+          <span class="pb-edit-now" id="wbName">产品资料</span>
+          <span id="wbStatus" class="pb-badge pb-tag-blue">草稿</span>
+          <span id="wbDirty" class="pb-edit-dirty hidden">未保存</span>
+        </div>
+        <div class="pb-wb-topactions">
+          <button type="button" id="wbModelLink" class="pb-btn pb-btn-ghost pb-btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>三维预览链接
+          </button>
+          <button type="button" id="wbOfflineSave" class="pb-btn pb-btn-ghost pb-btn-sm" title="保存离线三维 HTML：模型与查看器全部内嵌，无需网络/服务器，电脑关机也能看">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>离线三维
+          </button>
+          <button type="button" id="wbReconvert" class="pb-btn pb-btn-ghost pb-btn-sm" title="用已上传的 STEP 原文件重新转换（修复配色/几何）">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>重新转换
+          </button>
+          <button type="button" id="wbReplaceModelTop" class="pb-btn pb-btn-ghost pb-btn-sm" title="上传并替换该产品的三维模型">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>替换模型
+          </button>
+          <button type="button" id="wbPreview" class="pb-btn pb-btn-ghost pb-btn-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>预览客户视图
+          </button>
+          <button type="button" id="wbDeleteProduct" class="pb-btn pb-btn-ghost pb-btn-sm" title="删除该产品，并从本地阅读器中移除">🗑 删除</button>
+          <button type="button" id="wbLockCover" class="pb-btn pb-btn-ghost pb-btn-sm" title="把当前三维视图截取下来，作为产品封面（定图）">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg>定图
+          </button>
+          <button type="button" id="wbPublishBook" class="pb-btn pb-btn-ghost pb-btn-sm" title="把当前模型（完整件数+配色）发布到本地阅读器">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>发布到产品书
+          </button>
+          <button type="button" id="wbSave" class="pb-btn pb-btn-primary pb-btn-sm" disabled>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>保存修改
+          </button>
+        </div>
+        <span class="pb-lock-pill">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>编辑模式
+        </span>
+      </div>
+    </div>
+
+    <div class="pb-client__body">
+      <aside class="pb-client__side">
+        <div class="pb-side-title">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>产品分类
+        </div>
+        <div class="pb-wbcat-search">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="wbCatSearch" placeholder="搜索分类" autocomplete="off" />
+        </div>
+        <div id="wbCategoryTree"></div>
+        <button type="button" class="pb-wbcat-add" id="wbCatAddRoot">+ 新建顶级分类</button>
+      </aside>
+
+      <main class="pb-client__main">
+        <div class="pb-edit-detail pb-detail">
+          <div class="pb-detail__stage">
+            <div id="wbStage" class="wb-stage"></div>
+
+
+            <div class="pb-edit-stage-badge">编辑中 · 模型只读预览</div>
+          </div>
+
+          <aside class="pb-detail__side pb-edit-side pb-insp">
+            <div class="pb-insp-scroll">
+              <header class="pb-insp-head">
+                <div class="pb-insp-eyebrow">
+                  <span class="pb-insp-eyebrow-label">产品编辑</span>
+                  <div class="pb-insp-head-actions">
+                    <span id="wbPanelStatus" class="pb-insp-status is-draft"><i></i>草稿</span>
+                    <button type="button" id="wbMoreBtn" class="pb-insp-icon-btn" aria-label="更多操作" aria-haspopup="menu" aria-expanded="false">
+                      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <input id="wbNameInput" class="pb-insp-title" placeholder="产品名称" autocomplete="off" />
+                <div class="pb-insp-meta">
+                  <span id="wbPanelCode" class="pb-insp-code">未填写型号</span>
+                  <span class="pb-insp-dot"></span>
+                  <span id="wbPanelCat">未分类</span>
+                </div>
+                <div id="wbMoreMenu" class="pb-insp-more hidden" role="menu" aria-label="更多产品操作">
+                  <button type="button" role="menuitem" data-wbmore="basics">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>基础资料与内部备注
+                  </button>
+                  <button type="button" role="menuitem" data-wbmore="preview">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>客户视图预览
+                  </button>
+                  <div class="pb-insp-more-sep"></div>
+                  <button type="button" role="menuitem" class="danger" data-wbmore="delete">🗑 删除产品</button>
+                </div>
+              </header>
+
+              <div class="pb-insp-body">
+                <section id="wbFilesCard" class="pb-files hidden" aria-label="项目文件"></section>
+
+                <section class="pb-insp-section">
+                  <div class="pb-insp-section-head"><h3>基本信息</h3></div>
+                  <div class="pb-insp-basic">
+                    <label class="pb-insp-field">
+                      <span>型号</span>
+                      <input id="wbModelInput" class="pb-insp-input" placeholder="填写产品型号" autocomplete="off" />
+                    </label>
+                    <label class="pb-insp-field">
+                      <span>分类</span>
+                      <select id="wbCategoryPath" class="pb-cat-path pb-insp-input is-empty" title="选择产品分类"></select>
+                    </label>
+                    <label class="pb-insp-field">
+                      <span>状态</span>
+                      <select id="wbStatusSelect" class="pb-insp-input">
+                        <option value="draft">草稿</option>
+                        <option value="review">审核中</option>
+                        <option value="published">已发布</option>
+                        <option value="archived">已归档</option>
+                      </select>
+                    </label>
+                    <div class="pb-insp-field">
+                      <span>参考价</span>
+                      <button type="button" id="wbPriceSummary" class="pb-insp-value">询价<small>含税</small></button>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="pb-insp-section">
+                  <div class="pb-insp-section-head"><h3>封面</h3></div>
+                  <div class="pb-insp-cover">
+                    <div class="pb-edit-cover-thumb pb-insp-cover-thumb" id="wbCoverThumb">暂无封面</div>
+                    <div class="pb-insp-cover-copy">
+                      <b>产品封面</b>
+                      <span>建议 4 : 3 · JPG / PNG</span>
+                    </div>
+                    <div class="pb-insp-cover-actions">
+                      <label class="pb-insp-mini" style="cursor:pointer">更换
+                        <input id="wbCoverFile" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+                      </label>
+                      <button type="button" id="wbCoverRemove" class="pb-insp-mini is-ghost">移除</button>
+                    </div>
+                  </div>
+                  <div id="wbCoverProgress" class="upload-progress hidden">
+                    <div class="up-head"><span class="up-name"></span><span class="up-pct">0%</span></div>
+                    <div class="up-track"><i></i></div>
+                    <div class="up-note">正在上传…</div>
+                  </div>
+                </section>
+
+                <section class="pb-insp-section">
+                  <div class="pb-insp-section-head">
+                    <h3>产品简介</h3>
+                    <button type="button" id="wbIntroEdit" class="pb-insp-link">编辑</button>
+                  </div>
+                  <p id="wbIntroText" class="pb-insp-desc">暂无简介，点击“编辑”补充产品卖点与适用场景。</p>
+                </section>
+
+                <section class="pb-insp-section">
+                  <div class="pb-insp-section-head">
+                    <h3>技术参数</h3>
+                    <button type="button" id="wbParamsToggle" class="pb-insp-link">编辑</button>
+                  </div>
+                  <div id="wbParamsView" class="pb-insp-specs"></div>
+                  <div id="wbParamsEditor" class="hidden"></div>
+                </section>
+
+                <div class="pb-insp-accs">
+                  <div class="pb-insp-acc" id="wbDocsAcc">
+                    <button type="button" class="pb-insp-acc-head" id="wbDocsHead" aria-expanded="false">
+                      <span class="pb-insp-acc-ico">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h5"/></svg>
+                      </span>
+                      <span class="pb-insp-acc-copy"><b>说明书与资料</b><span id="wbDocsSummary">暂无资料与海报</span></span>
+                      <svg class="pb-insp-chev" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="pb-insp-acc-body hidden" id="wbDocsBody"></div>
+                  </div>
+
+                  <div class="pb-insp-acc" id="wbCasesAcc">
+                    <button type="button" class="pb-insp-acc-head" id="wbCasesHead" aria-expanded="false">
+                      <span class="pb-insp-acc-ico">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></svg>
+                      </span>
+                      <span class="pb-insp-acc-copy"><b>关联案例</b><span id="wbCasesSummary">未关联案例</span></span>
+                      <svg class="pb-insp-chev" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="pb-insp-acc-body hidden" id="wbCasesBody"></div>
+                  </div>
+
+                  <div class="pb-insp-acc" id="wbPublishAcc">
+                    <button type="button" class="pb-insp-acc-head" id="wbPublishHead" aria-expanded="false">
+                      <span class="pb-insp-acc-ico">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a4.5 4.5 0 0 1-.7-8.9A6 6 0 0 1 17.8 11a4 4 0 0 1-.3 8z"/></svg>
+                      </span>
+                      <span class="pb-insp-acc-copy"><b>发布与分享</b><span id="wbPublishSummary"><i class="pb-insp-green-dot"></i>草稿 · 尚未发布</span></span>
+                      <svg class="pb-insp-chev" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div class="pb-insp-acc-body hidden" id="wbPublishBody"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pb-insp-foot">
+              <button type="button" id="wbShare" class="pb-insp-action-secondary">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>分享单品
+              </button>
+              <button type="button" id="wbSaveFoot" class="pb-insp-action-primary" disabled>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4.5 4.5L19 7"/></svg>保存修改
+              </button>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+
+  <div id="wbPriceModal" class="pb-modal-mask hidden">
+    <div class="pb-modal pb-insp-price-modal">
+      <div class="pb-modal-title">价格与计价</div>
+      <div class="pb-insp-price-form">
+        <div class="pb-field">
+          <label>价格类型</label>
+          <select id="wbPriceType" class="pb-input">
+            <option value="fixed">固定价</option>
+            <option value="starting">起始价</option>
+            <option value="range">区间价</option>
+            <option value="inquiry">询价</option>
+          </select>
+        </div>
+        <div class="pb-field" id="wbPriceAmountField">
+          <label>金额（元）</label>
+          <input id="wbPriceAmount" class="pb-input" placeholder="例如：12800" autocomplete="off" />
+        </div>
+        <div class="pb-field" id="wbPriceAmountMaxField">
+          <label>金额上限（元）</label>
+          <input id="wbPriceAmountMax" class="pb-input" placeholder="例如：15800" autocomplete="off" />
+        </div>
+        <div class="pb-field">
+          <label>计价单位</label>
+          <input id="wbPriceUnit" class="pb-input" placeholder="例如：套" autocomplete="off" />
+        </div>
+        <label class="pb-edit-check"><input id="wbPriceTax" type="checkbox" />报价含税</label>
+        <div class="pb-price-current" id="wbPriceCurrent">当前已保存：暂无价格</div>
+      </div>
+      <div class="pb-modal-foot">
+        <button type="button" id="wbPriceCancel" class="pb-btn pb-btn-ghost">取消</button>
+        <button type="button" id="wbPriceSave" class="pb-btn pb-btn-primary">保存价格</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="wbModelProgress" class="pb-model-progress hidden" aria-live="polite">
+    <div class="wbmp-head">
+      <strong id="wbmpTitle">模型导入</strong>
+      <button type="button" id="wbmpClose" class="wbmp-close hidden" title="关闭">×</button>
+    </div>
+    <div class="wbmp-rows">
+      <div class="wbmp-row" data-stage="read"><span class="wbmp-name">读取文件</span><div class="wbmp-track"><i></i></div><span class="wbmp-pct">0%</span></div>
+<div class="wbmp-row" data-stage="upload"><span class="wbmp-name">上传模型</span><div class="wbmp-track"><i></i></div><span class="wbmp-pct">0%</span></div>
+<div class="wbmp-row" data-stage="convert"><span class="wbmp-name">转换模型</span><div class="wbmp-track"><i></i></div><span class="wbmp-pct">0%</span></div>
+      <div class="wbmp-row" data-stage="finish"><span class="wbmp-name">保存/预览</span><div class="wbmp-track"><i></i></div><span class="wbmp-pct">0%</span></div>
+    </div>
+    <div class="wbmp-note" id="wbmpNote"></div>
+  </div>
+
+  <div id="wbModal" class="pb-modal-mask hidden">
+    <div class="pb-modal" id="wbModalBox">
+      <div class="pb-modal-title" id="wbModalTitle">提示</div>
+      <div id="wbModalBody"></div>
+      <div class="pb-modal-foot" id="wbModalFoot"></div>
+    </div>
+  </div>
+
+  <div id="wbPreviewOverlay" class="pb-edit-preview hidden">
+    <div class="pb-edit-preview-bar">
+      <button type="button" id="wbPreviewBack" class="pb-btn pb-btn-secondary pb-btn-sm">← 返回编辑</button>
+      <strong>客户视图预览（与客户所得一致）</strong>
+      <span class="pb-badge pb-tag-green">客户只读</span>
+    </div>
+    <div class="pb-edit-preview-body"><iframe id="wbPreviewFrame" title="客户视图预览"></iframe></div>
+  </div>
+</div>
+
+<div id="viewerModal" class="viewer-modal hidden">
+  <div class="viewer-dialog">
+    <div class="viewer-bar">
+      <div><strong>三维查看</strong><span id="viewerTitle"></span></div>
+      <button id="viewerClose" class="viewer-close" title="关闭">×</button>
+    </div>
+    <div class="viewer-body">
+      <div id="viewerLoading" class="viewer-loading">正在加载三维模型…</div>
+      <iframe id="viewerFrame" title="产品三维装配视图"></iframe>
+    </div>
+  </div>
+</div>
+
+<div id="pbModal" class="pb-modal-mask hidden">
+  <div class="pb-modal" id="pbModalBox">
+    <div class="pb-modal-title" id="pbModalTitle"></div>
+    <div id="pbModalBody"></div>
+    <div class="pb-modal-foot" id="pbModalFoot"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="./pages/cat-ui.js?v=20261201a"></script>
+<script src="./pages/share-modal.js?v=20261220kb2"></script>
+<script src="./pages/products.js?v=20261220kb2"></script>
+<script src="./pages/kb.js?v=20261220kb2"></script>
+<script src="./pages/categories.js?v=20261209perm"></script>
+<script src="./pages/projects.js?v=20261202c"></script>
+<script src="./pages/company.js?v=20261023a"></script>
+
+
+<script src="./pages/shared.js?v=20261220kb2"></script>
+<script src="./pages/workspace.js?v=20261220kb2"></script>
+<script src="./pages/permissions.js?v=20261220kb2"></script>
+<script src="./pages/orgspace.js?v=20261220kb2"></script>
+
+
+<script src="./model-convert.js?v=20261226metal"></script>
+<script src="./pages/local.js"></script>
+<script src="./app.js?v=20261220kb2"></script>
+
+</body>
+</html>

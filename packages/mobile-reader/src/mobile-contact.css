@@ -1,0 +1,3 @@
+@media (max-width: 760px) {
+  .pb-contact-grid { grid-template-columns: 1fr; }
+}
